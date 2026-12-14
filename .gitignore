@@ -1,0 +1,42 @@
+# Credentials and private material
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+private-keys/
+witness-material/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local evidence and scratch data
+evidence/private/
+private-evidence/
+scratch/
+*.sqlite
+*.sqlite3
+*.db
+
+# Runtime and build output
+build/
+dist/
+out/
+coverage/
+.tox/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+target/
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
