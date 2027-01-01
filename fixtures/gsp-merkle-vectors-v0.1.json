@@ -1,0 +1,144 @@
+{
+  "checkpoint_digest": "4a48594510b2e1c226820538209e5dc47a94b9fc0b2c365b63a7fdc9ecd8a35c",
+  "description": "Synthetic five-event Mandate journal batch. All identities, operation identifiers and values are fictional.",
+  "events": [
+    {
+      "event": {
+        "command_digest": "0000000000000000000000000000000000000000000000000000000000000001",
+        "event_type": "POLICY_REGISTERED",
+        "payload": {
+          "asset": "SIMUSD",
+          "policy_commit": "demo-policy"
+        },
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "seq": "1",
+        "ts": "1700000000"
+      },
+      "evidence_digest": "41e75e6e259f2cbfed87bbf8e45fde692130fa3b710064f0aabe36ac8333baad",
+      "sequence": 1
+    },
+    {
+      "event": {
+        "command_digest": "0000000000000000000000000000000000000000000000000000000000000002",
+        "event_type": "MANDATE_ISSUED",
+        "payload": {
+          "d_id": "demo-delegation",
+          "owner_ns": "synthetic-owner"
+        },
+        "prev_digest": "41e75e6e259f2cbfed87bbf8e45fde692130fa3b710064f0aabe36ac8333baad",
+        "seq": "2",
+        "ts": "1700000001"
+      },
+      "evidence_digest": "6bdd8a4ced6ef274f151869d5d2b40f9c6ab6cb740d30cae62ee7cc529495b2e",
+      "sequence": 2
+    },
+    {
+      "event": {
+        "command_digest": "0000000000000000000000000000000000000000000000000000000000000003",
+        "event_type": "INTENT_AUTHORIZED",
+        "payload": {
+          "amount": "25",
+          "asset": "SIMUSD",
+          "op_id": "demo-op-001"
+        },
+        "prev_digest": "6bdd8a4ced6ef274f151869d5d2b40f9c6ab6cb740d30cae62ee7cc529495b2e",
+        "seq": "3",
+        "ts": "1700000002"
+      },
+      "evidence_digest": "380b84a25d0cee0d9bd672cd7a881289faaffb1f17af7eb7046786d88cfce089",
+      "sequence": 3
+    },
+    {
+      "event": {
+        "command_digest": "0000000000000000000000000000000000000000000000000000000000000004",
+        "event_type": "EXECUTION_OBSERVED",
+        "payload": {
+          "op_id": "demo-op-001",
+          "outcome": "OBSERVED_FINAL"
+        },
+        "prev_digest": "380b84a25d0cee0d9bd672cd7a881289faaffb1f17af7eb7046786d88cfce089",
+        "seq": "4",
+        "ts": "1700000003"
+      },
+      "evidence_digest": "a8d8d96f90c2e779501ce263479f80899e389b81899e6cb2379487690f9056f0",
+      "sequence": 4
+    },
+    {
+      "event": {
+        "command_digest": "0000000000000000000000000000000000000000000000000000000000000005",
+        "event_type": "SETTLEMENT_ACCEPTED",
+        "payload": {
+          "amount": "25",
+          "op_id": "demo-op-001"
+        },
+        "prev_digest": "a8d8d96f90c2e779501ce263479f80899e389b81899e6cb2379487690f9056f0",
+        "seq": "5",
+        "ts": "1700000004"
+      },
+      "evidence_digest": "393ccc97779880e76a853d78f82a1d6dc36dcccb2e178621c1d1e75a1d2fbf3b",
+      "sequence": 5
+    }
+  ],
+  "fixture_schema": "GSP-MERKLE-TEST-VECTORS/0.1",
+  "hash_algorithm": "SHA-256",
+  "leaf_domain_utf8": "GSP:MERKLE:LEAF:0.1\n",
+  "node_domain_utf8": "GSP:MERKLE:NODE:0.1\n",
+  "proofs": [
+    {
+      "checkpoint_digest": "4a48594510b2e1c226820538209e5dc47a94b9fc0b2c365b63a7fdc9ecd8a35c",
+      "evidence_digest": "6bdd8a4ced6ef274f151869d5d2b40f9c6ab6cb740d30cae62ee7cc529495b2e",
+      "first_sequence": 1,
+      "index": 1,
+      "leaf_count": 5,
+      "merkle_root": "0d2e5216155543c7b17d9289f79abe52de21534ceae874929eb0ff393219f650",
+      "schema": "GSP-MERKLE-INCLUSION-PROOF/0.1",
+      "sequence": 2,
+      "siblings": [
+        {
+          "hash": "1912e49277288fb72210d8219dae9bdb151baaa7e63876a1343b6d708f0de753",
+          "side": "left"
+        },
+        {
+          "hash": "800735eee4006fe4c67d3808860215bf08b1ff634fbe7ba5bd4b0b19d0ac7cf2",
+          "side": "right"
+        },
+        {
+          "hash": "45d6b854dc172e92b5ffff5f4468fedcaec038b4ca734b6a7643363007a3b207",
+          "side": "right"
+        }
+      ],
+      "subject": "MIDNIGHT-MANDATE-JOURNAL",
+      "tree_algorithm": "GSP-BINARY-DUPLICATE-LAST/0.1"
+    },
+    {
+      "checkpoint_digest": "4a48594510b2e1c226820538209e5dc47a94b9fc0b2c365b63a7fdc9ecd8a35c",
+      "evidence_digest": "393ccc97779880e76a853d78f82a1d6dc36dcccb2e178621c1d1e75a1d2fbf3b",
+      "first_sequence": 1,
+      "index": 4,
+      "leaf_count": 5,
+      "merkle_root": "0d2e5216155543c7b17d9289f79abe52de21534ceae874929eb0ff393219f650",
+      "schema": "GSP-MERKLE-INCLUSION-PROOF/0.1",
+      "sequence": 5,
+      "siblings": [
+        {
+          "hash": "b01d3241faea3eab4f219b088fdbfac42c70a5ef7fe046b77338bfb0e882b0ea",
+          "side": "right"
+        },
+        {
+          "hash": "6252059a6c4da8f3400cf5fdc17ae7e9c1827c23392bd5ff4130d1ead7262bc3",
+          "side": "right"
+        },
+        {
+          "hash": "c2012df167fc20433178087c31f58ce5b93e0f09b1e72c477abfb4c991562c4d",
+          "side": "left"
+        }
+      ],
+      "subject": "MIDNIGHT-MANDATE-JOURNAL",
+      "tree_algorithm": "GSP-BINARY-DUPLICATE-LAST/0.1"
+    }
+  ],
+  "root": "0d2e5216155543c7b17d9289f79abe52de21534ceae874929eb0ff393219f650",
+  "scope_note": "Vectors are generated by this script from the repository canonical encoder. They test event digests, subject/sequence binding, duplicate-last tree construction and inclusion paths. They do not test signatures, WORM retention, trusted timestamps or append-only consistency proofs.",
+  "subject": "MIDNIGHT-MANDATE-JOURNAL",
+  "tree_algorithm": "GSP-BINARY-DUPLICATE-LAST/0.1"
+}

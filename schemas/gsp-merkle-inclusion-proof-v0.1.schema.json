@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swd:gsp-merkle-inclusion-proof:0.1",
+  "title": "GSP Merkle Inclusion Proof v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "subject",
+    "tree_algorithm",
+    "sequence",
+    "first_sequence",
+    "index",
+    "leaf_count",
+    "evidence_digest",
+    "siblings",
+    "merkle_root",
+    "checkpoint_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "GSP-MERKLE-INCLUSION-PROOF/0.1"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tree_algorithm": {
+      "const": "GSP-BINARY-DUPLICATE-LAST/0.1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "first_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "leaf_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "siblings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "side",
+          "hash"
+        ],
+        "properties": {
+          "side": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "checkpoint_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "event": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "first_sequence": {
+          "type": "integer"
+        },
+        "leaf_count": {
+          "type": "integer"
+        }
+      }
+    }
+  ]
+}

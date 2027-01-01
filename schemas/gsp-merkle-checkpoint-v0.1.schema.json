@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:swd:gsp-merkle-checkpoint:0.1",
+  "title": "GSP Merkle Evidence Checkpoint v0.1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema",
+    "subject",
+    "hash_algorithm",
+    "tree_algorithm",
+    "leaf_domain_hex",
+    "node_domain_hex",
+    "empty_tree_domain_hex",
+    "first_sequence",
+    "last_sequence",
+    "leaf_count",
+    "merkle_root",
+    "authentication",
+    "checkpoint_digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "GSP-MERKLE-EVIDENCE/0.1"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hash_algorithm": {
+      "const": "SHA-256"
+    },
+    "tree_algorithm": {
+      "const": "GSP-BINARY-DUPLICATE-LAST/0.1"
+    },
+    "leaf_domain_hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$"
+    },
+    "node_domain_hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$"
+    },
+    "empty_tree_domain_hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})+$"
+    },
+    "first_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "last_sequence": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "leaf_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "journal_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "authentication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "algorithm",
+        "signer",
+        "signature"
+      ],
+      "properties": {
+        "status": {
+          "const": "UNSIGNED"
+        },
+        "algorithm": {
+          "type": "null"
+        },
+        "signer": {
+          "type": "null"
+        },
+        "signature": {
+          "type": "null"
+        }
+      }
+    },
+    "checkpoint_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "leaf_count": {
+            "const": 0
+          }
+        },
+        "required": [
+          "leaf_count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "first_sequence": {
+            "type": "null"
+          },
+          "last_sequence": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "leaf_count": {
+            "minimum": 1
+          }
+        },
+        "required": [
+          "leaf_count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "first_sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "last_sequence": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  ]
+}
